@@ -16,7 +16,7 @@
   --bg: #07060d;
   --text: #f4f2fb;
   --muted: rgb(228 224 245 / 0.72);
-  --faint: rgb(228 224 245 / 0.48);
+  --faint: rgb(228 224 245 / 0.62);
   --line: rgb(255 255 255 / 0.08);
   --accent: #a596ff;
   --accent-rgb: 165 150 255;
@@ -220,10 +220,7 @@ h3 {
   color: var(--muted);
 }
 .gradient-text {
-  background: linear-gradient(100deg, #fff 8%, #d8cfff 42%, #9db3ff 82%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fff;
 }
 .center {
   text-align: center;
@@ -328,10 +325,6 @@ code {
   background-position: 130% 0;
   transition: background-position 0s linear 0.3s;
 }
-a.btn:hover::before {
-  background-position: -30% 0;
-  transition: background-position 0.9s var(--ease);
-}
 a.btn:hover {
   transform: translateY(-2px);
 }
@@ -339,15 +332,15 @@ a.btn:hover {
   color: #160f33;
   background:
     radial-gradient(120% 120% at 50% -30%, rgb(255 255 255 / 0.55), transparent 60%),
-    linear-gradient(100deg, #b7a9ff, #8fa6ff);
+    #aa9fff;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 14px 34px -12px rgb(var(--accent-rgb) / 0.95);
+    0 12px 26px -14px rgb(0 0 0 / 0.85);
 }
 a.btn-primary:hover {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.6),
-    0 18px 44px -12px rgb(var(--accent-rgb) / 1);
+    0 16px 32px -14px rgb(0 0 0 / 0.9);
 }
 .btn-ghost {
   color: var(--text);
@@ -449,7 +442,7 @@ a.btn-ghost:hover {
   border-radius: 50%;
   box-shadow:
     0 -2px 0 1px rgb(241 237 255 / 0.55),
-    0 -14px 40px 6px rgb(149 132 255 / 0.5),
+    0 -10px 30px 4px rgb(0 0 0 / 0.45),
     0 -50px 140px 30px rgb(93 125 255 / 0.25);
   -webkit-mask: linear-gradient(#000 0 8%, transparent 20%);
   mask: linear-gradient(#000 0 8%, transparent 20%);
@@ -617,7 +610,7 @@ a.btn-ghost:hover {
   height: 12px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, var(--accent) 55%);
-  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.85);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
 }
 .spot-text li b {
   color: var(--text);
@@ -790,7 +783,7 @@ td:nth-child(3) {
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.4),
     inset 0 0 0 1px rgb(255 255 255 / 0.12),
-    0 0 24px -8px rgb(var(--accent-rgb) / 0.95);
+    0 8px 18px -10px rgb(0 0 0 / 0.8);
 }
 .tour-stage {
   position: relative;

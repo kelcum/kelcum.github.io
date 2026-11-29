@@ -3,7 +3,7 @@
   --bg: #07060c;
   --text: #f5f2fa;
   --muted: rgb(232 224 245 / 0.7);
-  --faint: rgb(232 224 245 / 0.48);
+  --faint: rgb(232 224 245 / 0.62);
   --line: rgb(255 255 255 / 0.08);
   --pink: #ff7eb6;
   --pink-rgb: 255 126 182;
@@ -112,12 +112,7 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.04em; line-height: 1.04; }
 h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; }
 h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.025em; line-height: 1.2; }
 .lead { margin: 20px 0 0; max-width: 620px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); }
-.gradient-text {
-  background: linear-gradient(100deg, #fff 10%, #ffc2de 45%, #c9b5ff 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.gradient-text { color: #fff; }
 
 .nav {
   position: sticky;
@@ -179,14 +174,13 @@ h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.025em; line-height: 1
   background-position: 130% 0;
   transition: background-position 0s linear 0.3s;
 }
-.btn:hover::before { background-position: -30% 0; transition: background-position 0.9s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary {
   color: #2a0d1c;
   background: radial-gradient(120% 120% at 50% -30%, rgb(255 255 255 / 0.5), transparent 60%), var(--pink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 14px 34px -12px rgb(var(--pink-rgb) / 0.9);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 12px 26px -14px rgb(0 0 0 / 0.85);
 }
-.btn-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 18px 44px -12px rgb(var(--pink-rgb) / 1); }
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 16px 32px -14px rgb(0 0 0 / 0.9); }
 .btn-ghost {
   color: var(--text);
   background: rgb(255 255 255 / 0.07);
@@ -335,7 +329,7 @@ h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.025em; line-height: 1
   height: 12px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff, var(--pink) 55%);
-  box-shadow: 0 0 12px rgb(var(--pink-rgb) / 0.8);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
 }
 .spot-text li b { color: var(--text); font-weight: 650; }
 .shot { padding: 8px; border-radius: 26px; }
@@ -368,7 +362,7 @@ h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.025em; line-height: 1
   background:
     radial-gradient(120% 140% at 50% -20%, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.05) 62%),
     rgb(var(--pink-rgb) / 0.2);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 0 24px -8px rgb(var(--pink-rgb) / 0.95);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 8px 18px -10px rgb(0 0 0 / 0.8);
 }
 .tour-stage { position: relative; margin-top: 28px; padding: 10px; border-radius: 30px; }
 .tour-stage .slides { position: relative; aspect-ratio: 1320 / 820; }

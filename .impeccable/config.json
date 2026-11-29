@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "k3/index.html"
+        ],
+        "createdAt": "2026-11-28T23:43:46.250Z",
+        "reason": "Claude: #np-art gets the now-playing album art URL from script at runtime"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "vitra/index.html"
+        ],
+        "createdAt": "2026-11-29T00:25:09.203Z",
+        "reason": "Claude: tour carousel slides sit at opacity 0 until their tab is selected"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "vesper/index.html"
+        ],
+        "createdAt": "2026-11-29T00:25:09.412Z",
+        "reason": "Claude: tour carousel slides sit at opacity 0 until their tab is selected"
+      }
+    ]
+  }
+}
