@@ -5,7 +5,7 @@
 <script>(()=>{const s=e=>{e.preventDefault();e.stopImmediatePropagation()};addEventListener("contextmenu",s,true);addEventListener("keydown",e=>{const c=e.code,m=e.ctrlKey||e.metaKey;if(e.key==="F12"||c==="F12"||(m&&e.shiftKey&&["KeyI","KeyJ","KeyC","KeyK"].includes(c))||(e.metaKey&&e.altKey&&["KeyI","KeyJ","KeyC","KeyU"].includes(c))||(m&&c==="KeyU"))s(e)},true);setInterval(()=>{const t=performance.now();debugger;if(performance.now()-t>200){document.documentElement.innerHTML="";location.replace("about:blank")}},1000)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deadbolt - the Discord mod that survives Discord updates</title>
-<meta name="description" content="Deadbolt is the Discord mod that survives Discord updates: an Equicord fork with 300+ plugins, crash safe mode, backup and restore, badges you design yourself, and installs for Windows, macOS and Linux.">
+<meta name="description" content="Deadbolt is the Discord mod that survives Discord updates: an Equicord fork with 300+ plugins plus 121 of its own, crash safe mode, backup and restore, badges you design and share, and installs for Windows, macOS and Linux.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08090c">
 <link rel="canonical" href="https://xan.gripe/deadbolt/">
@@ -234,6 +234,49 @@ a.badge-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 @keyframes b-sheen { 0% { transform: translateX(-160%); } 100% { transform: translateX(160%); } }
 @keyframes b-pulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 10px 30px rgba(0,0,0,.55); } 50% { box-shadow: 0 0 0 1px rgba(255,255,255,.26), 0 0 22px rgba(200,220,255,.4), 0 10px 30px rgba(0,0,0,.55); } }
 @keyframes b-pulse-v { 0%, 100% { box-shadow: 0 0 0 1px rgba(124,111,240,.28), 0 10px 34px rgba(124,111,240,.22); } 50% { box-shadow: 0 0 0 1px rgba(124,111,240,.5), 0 0 26px rgba(124,111,240,.55), 0 10px 34px rgba(124,111,240,.3); } }
+.pl-bar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-bottom: 1.1rem; }
+.pl-search {
+  flex: 1 1 260px; min-width: 0; padding: .7rem 1rem; border-radius: 12px; border: 1px solid var(--line-2);
+  background: var(--bg-2); color: var(--text); font: 500 .95rem/1.2 var(--font-body);
+}
+.pl-search::placeholder { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 1.4rem; }
+.chip {
+  appearance: none; cursor: pointer; padding: .42rem .8rem; border-radius: 999px; border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, .025); color: var(--text-2); font: 500 .8rem/1.2 var(--font-body); transition: color .2s, background .2s, border-color .2s;
+}
+.chip:hover { color: #fff; border-color: rgba(255, 255, 255, .24); }
+.chip[aria-pressed="true"] { color: #0a0b0f; background: linear-gradient(180deg, #f6f9fc, #bcc6d2); border-color: transparent; }
+.chip i { font-style: normal; opacity: .6; margin-left: .3rem; }
+.pl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pl {
+  padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .01));
+}
+.pl h3 { display: flex; justify-content: space-between; gap: .6rem; margin: 0 0 .3rem; color: var(--text); font: 650 .95rem/1.3 var(--font-body); }
+.pl h3 span { flex: none; font: 500 .7rem/1.6 var(--font-mono); color: var(--muted); }
+.pl p { margin: 0; font-size: .87rem; line-height: 1.55; text-wrap: pretty; }
+.pl-more { display: flex; justify-content: center; margin-top: 1.4rem; }
+.pl-empty { margin: 0; color: var(--muted); }
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.person {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 1.5rem; border-radius: 20px;
+  border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
+}
+.person .badge { width: 64px; height: 64px; }
+.person h3 { margin: 0; color: var(--text); font: 700 1.1rem/1.3 var(--font-body); }
+.person .role { display: block; margin-top: .15rem; font: 500 .74rem/1.4 var(--font-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.person p { margin: 0; font-size: .9rem; }
+a.person { text-decoration: none; color: inherit; transition: border-color .3s ease, transform .3s ease; }
+a.person:hover { border-color: var(--line-2); transform: translateY(-2px); }
+a.person .go { color: var(--text); font-weight: 600; }
+@media (max-width: 1020px) {
+  .pl-grid { grid-template-columns: repeat(2, 1fr); }
+  .people { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .pl-grid, .people { grid-template-columns: 1fr; }
+}
 .fine { margin: 1.1rem 0 0; font-size: .85rem; color: var(--muted); }
 
 .tabs { display: inline-flex; gap: 2px; padding: 4px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); }
@@ -356,7 +399,9 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
     </a>
     <nav class="nav-links" aria-label="Main">
       <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#plugins">Plugins</a>
       <a class="hide-sm" href="#badges">Badges</a>
+      <a class="hide-sm" href="#contributors">Contributors</a>
       <a class="hide-sm" href="https://discord.gg/x4n" rel="noopener">Discord</a>
       <a class="hide-sm" href="https://github.com/kelcum/Deadbolt" rel="noopener">GitHub</a>
       <a class="btn btn-primary btn-sm" href="#install">Install</a>
@@ -371,7 +416,7 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
       <div class="eyebrow">Discord client mod &middot; fork of Equicord</div>
       <h1 class="wordmark">DEADBOLT</h1>
       <p class="tagline">The Discord mod that survives Discord updates.</p>
-      <p class="lede">Discord&rsquo;s updater quietly wipes client mods. Deadbolt notices and puts itself back. Plus the whole Equicord plugin library, a crash safe mode and badges you design yourself.</p>
+      <p class="lede">Discord&rsquo;s updater quietly wipes client mods. Deadbolt notices and puts itself back. On top of the whole Equicord library you get 121 plugins built just for Deadbolt, a crash safe mode and badges you design and share.</p>
       <div class="cta">
         <a class="btn btn-primary" id="cta-main" href="#install">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
@@ -393,8 +438,8 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
   <div class="wrap">
     <div class="stats reveal">
       <div class="stat"><b>300+</b><span>plugins from Equicord &amp; Vencord</span></div>
-      <div class="stat"><b>25+</b><span>Deadbolt originals</span></div>
-      <div class="stat"><b>3</b><span>platforms, one codebase</span></div>
+      <div class="stat"><b>121</b><span>Deadbolt originals</span></div>
+      <div class="stat"><b>3</b><span>platforms, one installer each</span></div>
       <div class="stat"><b>GPL-3.0</b><span>open source, all of it</span></div>
     </div>
   </div>
@@ -463,19 +508,43 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
         </article>
         <article class="card reveal" style="--d:.12s">
           <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5 7 22l5-3 5 3-1.5-7.5"/></svg></div>
-          <h3>Animated profile badges</h3>
-          <p>A shining chrome Creator badge, a violet Contributor badge and a Plugin Creator badge, each with a proper hover card. Badges also show next to names in chat.</p>
+          <h3>Share your badges</h3>
+          <p>Give a friend one of your custom badges with <code>/sharebadge</code> or a right click, see who has them with <code>/mybadges</code>, and ask others for theirs. Requests are answered from a Lockdown DM.</p>
         </article>
         <article class="card w reveal">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg></div>
-          <h3>Small plugins that earn their spot</h3>
-          <p>QuickFind searches any chat instantly with Ctrl+Shift+F. ConfirmMassMention asks before an @everyone goes out. DoubleSendGuard catches an accidental double-send. Plus SilentFolder, VSCodeActivity and more.</p>
+          <h3>121 plugins of its own</h3>
+          <p>QuickFind searches any chat with Ctrl+Shift+F. RecentChannels flips through chats with Ctrl+Tab. WhileYouWereAway sums up what you missed. ScamLinkGuard and TokenGuard keep you out of trouble.</p>
+          <a class="tag" href="#plugins">browse all 121 &rarr;</a>
         </article>
         <article class="card w reveal" style="--d:.06s">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></div>
           <h3>The whole Equicord library</h3>
           <p>300+ plugins from Equicord and Vencord come along for the ride, so nothing you rely on goes missing.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <section id="plugins">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Deadbolt plugins</div>
+        <h2>121 plugins you won&rsquo;t find anywhere else.</h2>
+        <p>Built for Deadbolt on top of Equicord&rsquo;s 300+. Harmless helpers start on, and anything that changes how Discord behaves waits for you to switch it on.</p>
+      </div>
+      <div class="reveal">
+        <div class="pl-bar">
+          <input class="pl-search" id="pl-search" type="search" placeholder="Search 121 plugins" aria-label="Search Deadbolt plugins" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="Plugin category">
+          <button class="chip" type="button" aria-pressed="true" data-cat="">All<i>121</i></button><button class="chip" type="button" aria-pressed="false" data-cat="chat">Chat and messages<i>18</i></button><button class="chip" type="button" aria-pressed="false" data-cat="nav">Navigation and search<i>12</i></button><button class="chip" type="button" aria-pressed="false" data-cat="notify">Notifications and focus<i>13</i></button><button class="chip" type="button" aria-pressed="false" data-cat="safety">Privacy and safety<i>10</i></button><button class="chip" type="button" aria-pressed="false" data-cat="voice">Voice, media and uploads<i>19</i></button><button class="chip" type="button" aria-pressed="false" data-cat="people">Servers and people<i>14</i></button><button class="chip" type="button" aria-pressed="false" data-cat="work">Notes and productivity<i>4</i></button><button class="chip" type="button" aria-pressed="false" data-cat="look">Look and shortcuts<i>4</i></button><button class="chip" type="button" aria-pressed="false" data-cat="tools">Plugin and client tools<i>14</i></button><button class="chip" type="button" aria-pressed="false" data-cat="fun">Slash commands<i>13</i></button>
+        </div>
+        <div class="pl-grid" id="pl-grid"></div>
+        <p class="pl-empty" id="pl-empty" hidden>No plugin matches that yet.</p>
+        <div class="pl-more"><button class="btn btn-ghost btn-sm" id="pl-more" type="button">Show all</button></div>
       </div>
     </div>
   </section>
@@ -499,37 +568,14 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
           </div>
         </div>
         <div class="badge-card reveal" style="--d:.08s">
-          <div class="badge violet" role="img" aria-label="Deadbolt Contributor badge">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <radialGradient id="sbBg" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#2d2466"/><stop offset="100%" stop-color="#120e28"/></radialGradient>
-                <linearGradient id="sbBolt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c9c0ff"/><stop offset="45%" stop-color="#7C6FF0"/><stop offset="100%" stop-color="#4f3fc9"/></linearGradient>
-                <linearGradient id="sbInner" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/><stop offset="100%" stop-color="#7C6FF0" stop-opacity="0"/></linearGradient>
-              </defs>
-              <rect width="64" height="64" fill="url(#sbBg)"/>
-              <polygon points="32,5 55.4,18.5 55.4,45.5 32,59 8.6,45.5 8.6,18.5" fill="url(#sbBolt)"/>
-              <polygon points="32,11 50.2,21.5 50.2,42.5 32,53 13.8,42.5 13.8,21.5" fill="url(#sbInner)"/>
-              <circle cx="32" cy="32" r="9" fill="#120e28"/>
-              <circle cx="29" cy="29" r="3" fill="#ffffff" fill-opacity="0.35"/>
-            </svg>
-          </div>
+          <div class="badge violet" role="img" aria-label="Deadbolt Contributor badge"><img src="assets/badge-contributor.svg" alt="" width="92" height="92"></div>
           <div>
             <h3>Deadbolt Contributor</h3>
-            <p>A violet bolt that slowly turns. Click it on a profile to see what that person has built.</p>
+            <p>A chrome wrench and a violet nut for the people who build Deadbolt. Click it on a profile to see what they made.</p>
           </div>
         </div>
         <div class="badge-card reveal" style="--d:.12s">
-          <div class="badge" role="img" aria-label="Plugin Creator badge">
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <defs>
-                <radialGradient id="pcBg" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#2c3038"/><stop offset="100%" stop-color="#101115"/></radialGradient>
-                <linearGradient id="pcPiece" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef1f5"/><stop offset="50%" stop-color="#b3bbc6"/><stop offset="100%" stop-color="#6f7783"/></linearGradient>
-              </defs>
-              <rect width="64" height="64" fill="url(#pcBg)"/>
-              <path transform="translate(32 32) scale(1.3) translate(-35 -35)" d="M18 24h8a6 6 0 1 1 12 0h8v8a6 6 0 1 1 0 12v8H18z" fill="url(#pcPiece)"/>
-              <path transform="translate(32 32) scale(1.3) translate(-35 -35)" d="M21 27h4.5M21 27v7" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-            </svg>
-          </div>
+          <div class="badge" role="img" aria-label="Plugin Creator badge"><img src="assets/badge-plugin-creator.svg" alt="" width="92" height="92"></div>
           <div>
             <h3>Plugin Creator</h3>
             <p>For anyone with a plugin in Deadbolt. Click it to see every plugin they made.</p>
@@ -541,11 +587,45 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
           </div>
           <div>
             <h3>Yours</h3>
-            <p>Design one, or a matching pair, with a live preview. Animated images up to 5 MB are welcome. If it gets made, it&rsquo;s on your profile for everyone within minutes. <span class="go">Design a badge &rarr;</span></p>
+            <p>Design one, or a matching pair, with a live preview. Animated images up to 5 MB are welcome. If it gets made, it&rsquo;s on your profile for everyone within minutes, and you can share it with friends. <span class="go">Design a badge &rarr;</span></p>
           </div>
         </a>
       </div>
       <p class="fine reveal">Badges show up for anyone running Deadbolt.</p>
+    </div>
+  </section>
+
+  <div class="rule reveal"><span></span></div>
+
+  <section id="contributors">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Contributors</div>
+        <h2>Built by a small crew.</h2>
+        <p>Deadbolt started as one person&rsquo;s fork and keeps growing. Everyone who ships something gets the Contributor badge.</p>
+      </div>
+      <div class="people">
+        <div class="person reveal">
+          <div class="badge" aria-hidden="true"><img src="assets/badge-creator.png" alt="" width="64" height="64"></div>
+          <div><h3>k3</h3><span class="role">Creator</span></div>
+          <p>Started Deadbolt and keeps it alive through every Discord update. 62 plugins so far.</p>
+        </div>
+        <div class="person reveal" style="--d:.06s">
+          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div><h3>Zot</h3><span class="role">Contributor</span></div>
+          <p>Workspaces, notes, upload tools, voice mixing and plugin health. 58 plugins so far.</p>
+        </div>
+        <div class="person reveal" style="--d:.12s">
+          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div><h3>m0pu</h3><span class="role">Contributor</span></div>
+          <p>BetterMicQuality, for clearer voice with raw audio and your own echo and noise settings.</p>
+        </div>
+        <a class="person yours reveal" style="--d:.18s" href="https://github.com/kelcum/Deadbolt/blob/main/CONTRIBUTING.md" rel="noopener">
+          <div class="badge ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+          <div><h3>You?</h3><span class="role">Next contributor</span></div>
+          <p>Got a plugin idea or a fix? Open a pull request or say hi in the Discord. <span class="go">How to contribute &rarr;</span></p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -688,6 +768,30 @@ pnpm inject</pre>
       c.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+
+  var PLUGINS = [["AppLock","safety","Zot","A lock button in the top bar."],["AttachmentOrganizer","voice","Zot","Bookmark attachments and search them by filename."],["AutoCodeblock","chat","k3","Pasted code gets wrapped in a code block with its language picked."],["BackForward","nav","k3","Mouse side buttons or Alt+Left and Alt+Right go back and forward through channels."],["BadgeShare","people","k3","Share your custom badges with /sharebadge and see who has them."],["BadgesInChat","people","k3","Profile badges next to names in chat."],["BetterAnimations","look","Zot","Smooth animations for dialogs and menus."],["BetterFormatting","chat","Zot","Format text as Discord Markdown and copy it without sending."],["BetterFriendList","people","Zot","Search and filter friends by name and status."],["BetterMicQuality","voice","m0pu","Raw voice and control over echo cancellation."],["BetterNSFWTag","safety","Zot","A clear age-restricted indicator in the channel toolbar."],["CaseConvert","fun","k3","/case converts text between upper, lower, title, camel, snake and more."],["ChannelDetails","people","Zot","Right click a channel for its ID, creation date and topic."],["ChannelHistory","nav","Zot","A list of the channels you visited this session."],["ChatExport","chat","k3","Save a chat's messages as a text, HTML or JSON file."],["ChatScreenshot","chat","Zot","Turn selected messages into an image, with optional masking."],["ClientImport","tools","k3","Brings your plugins and themes over from another client mod."],["CoinFlip","fun","k3","/coinflip flips a coin."],["CollapseLongMessages","chat","k3","Folds walls of text down to a few lines with a Show more button."],["ConfirmMassMention","chat","k3","Asks before an @everyone or @here goes out."],["ConnectionMonitor","tools","Zot","Your network status and recent connection events."],["CopyMessageRange","chat","k3","Shift click two messages to copy everything between them as a transcript."],["DeadboltDoctor","tools","k3","Checks every Discord install, repairs it, backs up and restores your setup."],["DiceRoll","fun","k3","/roll rolls dice."],["DoubleSendGuard","chat","k3","Catches the same message sent twice by accident."],["DownloadManager","voice","Zot","Save attachments with a native dialog and progress."],["DraftHistory","chat","k3","Brings back draft text lost to a stray clear or select all."],["EightBall","fun","k3","/8ball answers a yes or no question."],["EnterToNewline","chat","k3","Enter starts a new line and Ctrl+Enter sends, per kind of chat."],["EventsCalendar","notify","k3","Scheduled events from all your servers on one calendar."],["FileExplorer","voice","Zot","Browse and filter a message's attachments."],["FocusTimer","notify","Zot","A timer for studying, working or taking a break."],["FormattingToolbar","chat","Zot","A visual toolbar that formats selected text in your draft."],["HighlightWords","chat","k3","Colors words and names you pick wherever they show up in chat."],["ImageAutoCompress","voice","k3","Shrinks images over your upload limit so they still send."],["InputModePerChannel","voice","k3","Push to talk or voice activity per voice channel or server."],["JoinMuted","voice","k3","Mutes or deafens you whenever you join a voice channel."],["JsonFormat","fun","k3","/json pretty prints and validates JSON."],["JumpToDate","nav","k3","Open any chat at the messages from any day."],["KeybindEditor","look","k3","Rebind Discord's shortcuts and give Deadbolt actions keys of their own."],["LastSeen","people","k3","When a friend was last online, on their profile."],["LinkInspector","safety","Zot","Inspect a link without opening it."],["LocalAliases","people","Zot","Private, searchable nicknames for servers, channels and people."],["LocalCustomization","people","Zot","Manage your aliases and show them beside names."],["LyricsPresence","voice","k3","Puts the current song's lyrics in your status."],["MediaPlayerPlus","voice","Zot","Audio and video playback with remembered position, speed and looping."],["MediaShelf","voice","Zot","Keep files you send often and attach them on demand."],["MessageReminders","notify","Zot","Reminders for messages and tasks."],["MessageTemplates","chat","Zot","Save reusable messages and copy them on demand."],["MessageTimestamps","chat","Zot","Timestamps on grouped messages without hovering."],["MockText","fun","k3","/mock turns text into mocking case."],["ModQuickActions","people","k3","Time out, kick or ban from one right click menu."],["MutedSpeakingAlert","voice","k3","Tells you when you start talking while muted."],["NotesInChat","chat","k3","A note icon next to names you wrote a Discord note about."],["NotificationControl","notify","Zot","Local rules for which notifications reach you."],["NotificationHistory","notify","k3","A bell that lists your DMs and mentions, even on Do Not Disturb."],["NotificationSoundsPlus","notify","Zot","Extra chimes for the people, channels and servers you pick."],["OnlineAlerts","notify","k3","Tells you when people you pick come online or start a game."],["OnlineFriendCount","people","Zot","How many friends are online right now."],["PasswordGen","fun","k3","/genpass makes a random password."],["PasteCrop","voice","k3","Crop or blur part of a pasted screenshot before it uploads."],["PDFPreview","voice","Zot","Open PDF attachments in a separate viewer."],["PerformanceDashboard","tools","Zot","Memory use, plugin counts and responsiveness."],["PerformanceMode","look","Zot","Cuts blur, shadows and animations on slower PCs."],["PersonalChecklist","work","Zot","A local checklist for your account."],["PersonalPins","work","Zot","Private message bookmarks in named folders."],["PickOne","fun","k3","/pick chooses one option from a list."],["PluginCompatibility","tools","Zot","Check plugin dependencies and restart needs."],["PluginHealth","tools","Zot","Patch failures and missing dependencies, with a copyable report."],["PluginInventory","tools","Zot","Search your installed plugins and what's on."],["PluginProfiles","tools","Zot","Save and switch between sets of enabled plugins."],["PrivacyMode","safety","Zot","Hides message bodies and attachments in the main chat."],["ProfileHistory","people","k3","The usernames, names and avatars people had before."],["QuickFind","nav","k3","Ctrl+Shift+F searches every loaded message in a chat, instantly and offline."],["QuickNotes","work","Zot","A local notebook with named entries."],["QuickRestart","tools","Zot","Restart Discord from a top bar button."],["QuietDMs","people","Zot","Open a DM without leaving your current channel."],["QuietHours","notify","k3","Silences notifications on a schedule, except for people you pick."],["RandomColor","fun","k3","/randomcolor gives a color in hex, RGB and HSL."],["RecentChannels","nav","k3","Ctrl+Tab flips through the channels and DMs you visited last."],["ReplyChainView","chat","k3","Read the whole conversation a reply belongs to in one window."],["ReplyWithQuote","chat","k3","Select part of a message and press Q to reply quoting just that part."],["ReturnFromJump","nav","k3","After jumping to a reply, search result or pin, one click takes you back."],["ReverseText","fun","k3","/reverse flips text backwards."],["RoleExplorer","people","Zot","Browse a server's roles and their members."],["SafeMode","tools","Zot","Start in safe mode and turn off suspected plugins."],["ScamLinkGuard","safety","k3","Warns about links that imitate Discord, Steam and other big sites."],["ScreenshareBlur","safety","k3","Blurs chats you pick while you share your screen."],["SearchUserHere","nav","k3","Right click someone to list what they sent in this channel, server or DM."],["ServerCounter","people","Zot","How many servers you're in."],["ServerDetails","people","Zot","A compact summary of the current server."],["SessionRestore","nav","Zot","Save your current channel and reopen it later on request."],["SharedMedia","nav","k3","Every image, video, file and link shared in a chat, in one place."],["SilentFolder","notify","Zot","Mute whole server folders and clear their unread badges."],["Slugify","fun","k3","/slug turns text into a URL slug."],["SoundPerSource","notify","k3","A different notification sound per person, channel or server."],["SplitChat","nav","Zot","Open a saved or recent conversation beside the main chat."],["StorageManager","tools","Zot","See cache usage and clear the temporary cache."],["StripImageMetadata","safety","k3","Removes location and camera info from images before they upload."],["TemplatePicker","chat","Zot","Save and insert the messages you send often."],["TextFilePreview","voice","Zot","A full preview for text attachments."],["TextRedactor","safety","Zot","Copy text with sensitive strings masked."],["ThemeDesigner","look","Zot","Design a theme palette visually."],["TokenGuard","safety","k3","Holds back a message that contains your token, a key or a password."],["UnansweredDMs","notify","k3","Lists the DMs still waiting on your reply, oldest first."],["UnixTime","fun","k3","/timestamp turns a time into every Discord timestamp format."],["UnreadChannelsOnly","nav","k3","Hide every channel in a server that has nothing new."],["UnreadInbox","notify","Zot","Your unread channels in one list, priority channels first."],["UpdateRollback","tools","Zot","Keep one previous build and roll back to it."],["UploadEditor","voice","Zot","Crop, draw, rotate, redact and compress images before upload."],["UploadQueue","voice","Zot","Reorder, rename and remove pending attachments."],["UserPluginUploader","tools","k3","/addplugin and /myplugins manage your own plugins inside Discord."],["VoiceMixer","voice","Zot","Every person's volume and mute in one panel."],["VoicePresets","voice","Zot","Save and restore named device and audio setups."],["VSCodeActivity","voice","k3","Shows the real file you're editing in VS Code."],["WhatsNew","tools","k3","A short list of what changed, once after each update."],["WhileYouWereAway","notify","k3","A summary of the mentions, DMs and replies you got while away."],["WordStats","fun","k3","/wordstats counts words, characters and sentences."],["WorkspaceProfiles","nav","Zot","Save named sets of channels and reopen them together."],["WrongChannelGuard","safety","k3","Holds back a message that looks meant for the chat you just left."],["ZotWorkspace","work","Zot","Notes, tasks, templates, bookmarks and reminders in one place."]];
+  var grid = document.getElementById("pl-grid"), search = document.getElementById("pl-search"), more = document.getElementById("pl-more"), empty = document.getElementById("pl-empty");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip")), cat = "", all = false;
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function draw() {
+    var q = search.value.trim().toLowerCase();
+    var list = PLUGINS.filter(function (p) { return (!cat || p[1] === cat) && (!q || (p[0] + " " + p[3]).toLowerCase().indexOf(q) !== -1); });
+    var cap = all || q || cat ? list.length : 12;
+    grid.innerHTML = list.slice(0, cap).map(function (p) { return '<article class="pl"><h3>' + esc(p[0]) + "<span>" + esc(p[2]) + "</span></h3><p>" + esc(p[3]) + "</p></article>"; }).join("");
+    empty.hidden = list.length > 0;
+    more.parentNode.hidden = list.length <= cap;
+    more.textContent = "Show all " + list.length;
+  }
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      cat = c.dataset.cat;
+      chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+      draw();
+    });
+  });
+  search.addEventListener("input", draw);
+  more.addEventListener("click", function () { all = true; draw(); });
+  draw();
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   function select(os, focus) {
