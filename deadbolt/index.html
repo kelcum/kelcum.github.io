@@ -258,7 +258,8 @@ a.badge-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
 .pl p { margin: 0; font-size: .87rem; line-height: 1.55; text-wrap: pretty; }
 .pl-more { display: flex; justify-content: center; margin-top: 1.4rem; }
 .pl-empty { margin: 0; color: var(--muted); }
-.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.people .yours { grid-column: span 2; }
 .person {
   display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 1.5rem; border-radius: 20px;
   border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
@@ -273,6 +274,7 @@ a.person .go { color: var(--text); font-weight: 600; }
 @media (max-width: 1020px) {
   .pl-grid { grid-template-columns: repeat(2, 1fr); }
   .people { grid-template-columns: repeat(2, 1fr); }
+  .people .yours { grid-column: span 1; }
 }
 @media (max-width: 620px) {
   .pl-grid, .people { grid-template-columns: 1fr; }
@@ -620,7 +622,12 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
           <div><h3>m0pu</h3><span class="role">Contributor</span></div>
           <p>BetterMicQuality, for clearer voice with raw audio and your own echo and noise settings.</p>
         </div>
-        <a class="person yours reveal" style="--d:.18s" href="https://github.com/kelcum/Deadbolt/blob/main/CONTRIBUTING.md" rel="noopener">
+        <div class="person reveal">
+          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div><h3>dxcoy</h3><span class="role">Contributor</span></div>
+          <p>The newest member of the crew, building Deadbolt on GitHub.</p>
+        </div>
+        <a class="person yours reveal" style="--d:.06s" href="https://github.com/kelcum/Deadbolt/blob/main/CONTRIBUTING.md" rel="noopener">
           <div class="badge ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
           <div><h3>You?</h3><span class="role">Next contributor</span></div>
           <p>Got a plugin idea or a fix? Open a pull request or say hi in the Discord. <span class="go">How to contribute &rarr;</span></p>
