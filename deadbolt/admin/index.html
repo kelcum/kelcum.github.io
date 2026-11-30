@@ -283,6 +283,23 @@ h2 { margin: 0; color: var(--text); font: 800 1.25rem/1.2 var(--font-display); f
 .pill-name.empty { opacity: .55; }
 .pill-badge { display: flex; }
 
+.role-stage { flex-direction: column; gap: 14px; }
+.role-medals { display: flex; align-items: center; gap: 18px; }
+.role-medal { position: relative; display: block; border-radius: 50%; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 1px 3px rgba(0, 0, 0, .45); }
+.role-medal img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.role-medal::after { content: ""; position: absolute; inset: -30%; background: linear-gradient(115deg, transparent 42%, rgba(230, 236, 244, .7) 50%, transparent 58%); transform: translateX(-160%); animation: role-sheen 5s ease-in-out infinite; mix-blend-mode: screen; pointer-events: none; }
+.role-medal.still::after { display: none; }
+@keyframes role-sheen { 0% { transform: translateX(-160%); } 30%, 100% { transform: translateX(160%); } }
+.role-tip { display: grid; gap: 2px; padding: .5rem .75rem; border-radius: 8px; background: #111214; border: 1px solid var(--line-2); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); text-align: center; }
+.role-tip b { font-size: 14px; font-weight: 700; background-size: 200% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: role-tip-sheen 3s linear infinite; }
+.role-tip.still b { animation: none; }
+.role-tip span { font-size: 12px; color: #dbdee1; opacity: .72; }
+.role-tip span:empty { display: none; }
+@keyframes role-tip-sheen { to { background-position: 200% center; } }
+.role-form { display: grid; gap: 1rem; }
+.role-form .swatch input[type="color"] { width: 26px; height: 26px; }
+@media (prefers-reduced-motion: reduce) { .role-medal::after, .role-tip b { animation: none; } }
+
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
 form { display: grid; gap: 1.4rem; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -541,6 +558,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
           <button type="button" role="tab" data-tab="create" aria-selected="false">Create</button>
           <button type="button" role="tab" data-tab="published" aria-selected="false">Published <span class="count" id="count-live"></span></button>
           <button type="button" role="tab" data-tab="shares" aria-selected="false">Shares <span class="count" id="count-shares"></span></button>
+          <button type="button" role="tab" data-tab="roles" aria-selected="false">Role badges</button>
         </div>
       </div>
 
@@ -706,6 +724,14 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
           <button type="button" class="btn btn-ghost btn-sm" id="reload-shares"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
         </div>
         <div class="grid" id="shares"></div>
+      </div>
+
+      <div id="view-roles" class="view" role="tabpanel" hidden>
+        <div class="toolbar">
+          <p class="hint" style="margin:0">The Owner, Contributor and Plugin Creator badges. Changes reach everyone on Deadbolt within about five minutes, no update needed. Reset puts the original art back.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="reload-roles"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+        </div>
+        <div class="grid" id="roles"></div>
       </div>
     </section>
   </div>
@@ -878,6 +904,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
   let requests = null;
   let published = null;
   let shares = null;
+  let roles = null;
   const loading = new Set();
 
   const showGate = code => {
@@ -910,7 +937,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
   const showTab = name => {
     tab = name;
     $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
-    for (const v of ["requests", "create", "published", "shares"]) {
+    for (const v of ["requests", "create", "published", "shares", "roles"]) {
       const view = $("view-" + v);
       if (v === name && view.hidden) {
         view.hidden = false;
@@ -923,6 +950,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
     if (name === "published" && !published && !loading.has("published")) loadPublished();
     if (name === "requests" && !requests && !loading.has("requests")) loadRequests();
     if (name === "shares" && !shares && !loading.has("shares")) loadShares();
+    if (name === "roles" && !roles && !loading.has("roles")) loadRoles();
   };
   $("tabs").addEventListener("click", e => {
     const b = e.target.closest("button");
@@ -1652,6 +1680,226 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: .86
       if (!(ex instanceof SessionEnded)) setError(ex.message);
     }
   });
+
+  const ROLE_DEFAULTS = {
+    owner: { label: "Owner", name: "Deadbolt Creator", subtitle: "Forged September 23, 2026", detail: "Created Deadbolt, a cold, no-frills fork of Equicord.", colors: ["#e9eef4", "#a7b1bd"], art: "../assets/badge-creator.png" },
+    contributor: { label: "Contributor", name: "Deadbolt Contributor", subtitle: "", detail: "Helped build Deadbolt.", colors: ["#e9eef4", "#a7b1bd"], art: "../assets/badge-contributor.svg" },
+    plugin_creator: { label: "Plugin Creator", name: "Plugin Creator", subtitle: "Made {plugins} - click to see", detail: "Made a plugin that ships with Deadbolt.", colors: ["#dfe4ea", "#8f98a4"], art: "../assets/badge-plugin-creator.svg", note: "{plugins} becomes something like 3 Deadbolt plugins." }
+  };
+  const MAX_ROLE_IMAGE = 512000;
+
+  const readDataUrl = file => new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+
+  const roleCard = (key, i) => {
+    const def = ROLE_DEFAULTS[key];
+    const saved = roles[key];
+    const state = {
+      name: saved ? saved.name : def.name,
+      subtitle: saved ? saved.subtitle : def.subtitle,
+      detail: saved ? saved.detail : def.detail,
+      colors: saved ? [...saved.colors] : [...def.colors],
+      shimmer: saved ? saved.shimmer !== false : true,
+      image: saved ? saved.image : null
+    };
+
+    const card = el("article", "card");
+    card.style.setProperty("--i", i);
+    const stage = el("div", "card-stage role-stage");
+    const medals = el("div", "role-medals");
+    const sizes = [22, 44, 88].map(n => {
+      const m = el("span", "role-medal");
+      m.style.width = m.style.height = n + "px";
+      m.append(el("img"));
+      m.firstChild.alt = "";
+      medals.append(m);
+      return m;
+    });
+    const tip = el("div", "role-tip");
+    const tipName = el("b");
+    const tipSub = el("span");
+    tip.append(tipName, tipSub);
+    stage.append(medals, tip);
+    const flip = el("button", "icon-btn flip");
+    flip.type = "button";
+    flip.setAttribute("aria-label", "Switch preview background");
+    flip.innerHTML = '<svg aria-hidden="true"><use href="#i-sun"/></svg>';
+    flip.addEventListener("click", () => stage.classList.toggle("light"));
+    stage.append(flip);
+
+    const body = el("div", "card-body");
+    const top = el("div", "card-top");
+    top.append(el("h3", "", def.label));
+    const status = el("span", "status " + (saved ? "live" : "done"), saved ? "Edited" : "Original");
+    top.append(status);
+    body.append(top);
+    if (saved && saved.updated) {
+      const meta = el("div", "meta");
+      meta.append(el("span", "", `Changed ${ago(saved.updated)}`));
+      body.append(meta);
+    }
+
+    const form = el("div", "role-form");
+    const textField = (label, opt, value, max, onInput) => {
+      const f = el("label", "field");
+      const l = el("span", "label", label);
+      if (opt) l.append(el("span", "opt", opt));
+      const input = el("input");
+      input.type = "text";
+      input.maxLength = max;
+      input.value = value;
+      input.autocomplete = "off";
+      input.addEventListener("input", () => { onInput(input.value); paint(); });
+      f.append(l, input);
+      form.append(f);
+      return input;
+    };
+    textField("Name", "shown on hover", state.name, 40, v => state.name = v);
+    textField("Second line", def.note || "small text under the name", state.subtitle, 80, v => state.subtitle = v);
+    textField("Description", "shown in the badge list", state.detail, 160, v => state.detail = v);
+
+    const row = el("div", "row");
+    const colorsField = el("div", "field");
+    colorsField.append(el("span", "label", "Name colors"));
+    const colors = el("div", "colors");
+    state.colors.forEach((c, n) => {
+      const sw = el("label", "swatch");
+      const input = el("input");
+      input.type = "color";
+      input.value = c;
+      const code = el("code", "", c);
+      input.addEventListener("input", () => { state.colors[n] = input.value; code.textContent = input.value; paint(); });
+      sw.append(input, code);
+      colors.append(sw);
+    });
+    colorsField.append(colors);
+    const shimmerField = el("div", "field");
+    shimmerField.append(el("span", "label", "Shimmer"));
+    const seg = el("div", "seg");
+    seg.setAttribute("role", "radiogroup");
+    seg.setAttribute("aria-label", "Shimmer");
+    const segButtons = [["On", true], ["Off", false]].map(([text, value]) => {
+      const b = el("button", "", text);
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.addEventListener("click", () => { state.shimmer = value; paint(); });
+      seg.append(b);
+      return [b, value];
+    });
+    shimmerField.append(seg);
+    row.append(colorsField, shimmerField);
+    form.append(row);
+
+    const imgField = el("div", "field drop");
+    imgField.append(el("span", "label", "Art"));
+    const file = el("div", "file");
+    const pick = el("button", "btn btn-ghost btn-sm", "Upload image");
+    pick.type = "button";
+    const hint = el("span", "hint", "PNG, JPG, GIF or WebP, up to 500 KB. Square works best.");
+    const useDefault = el("button", "link", "Use original art");
+    useDefault.type = "button";
+    const input = el("input");
+    input.type = "file";
+    input.accept = TYPES.join(",");
+    input.hidden = true;
+    const takeFile = async f => {
+      if (!f) return;
+      if (!TYPES.includes(f.type)) return toast("The art has to be a PNG, JPG, GIF or WebP.", "bad");
+      if (f.size > MAX_ROLE_IMAGE) return toast("That image is too big. Keep it under 500 KB.", "bad");
+      state.image = await readDataUrl(f);
+      paint();
+    };
+    pick.addEventListener("click", () => input.click());
+    input.addEventListener("change", () => { takeFile(input.files[0]); input.value = ""; });
+    imgField.addEventListener("dragover", e => { e.preventDefault(); imgField.classList.add("over"); });
+    imgField.addEventListener("dragleave", () => imgField.classList.remove("over"));
+    imgField.addEventListener("drop", e => { e.preventDefault(); imgField.classList.remove("over"); takeFile(e.dataTransfer.files[0]); });
+    useDefault.addEventListener("click", () => { state.image = null; paint(); });
+    file.append(pick, hint, useDefault, input);
+    imgField.append(file);
+    form.append(imgField);
+    body.append(form);
+
+    const err = el("p", "err");
+    err.setAttribute("role", "alert");
+    const actions = el("div", "actions");
+    const save = el("button", "btn btn-primary btn-sm", "Save");
+    save.type = "button";
+    const reset = el("button", "btn btn-danger btn-sm", "Reset to original");
+    reset.type = "button";
+    reset.hidden = !saved;
+    actions.append(save, reset);
+    body.append(err, actions);
+    card.append(stage, body);
+
+    function paint() {
+      const src = state.image || def.art;
+      for (const m of sizes) {
+        m.classList.toggle("still", !state.shimmer);
+        if (m.firstChild.getAttribute("src") !== src) m.firstChild.src = src;
+      }
+      tip.classList.toggle("still", !state.shimmer);
+      tipName.textContent = state.name || def.name;
+      tipName.style.backgroundImage = `linear-gradient(100deg, ${state.colors[0]}, ${state.colors[1]} 45%, #fff 55%, ${state.colors[0]})`;
+      tipSub.textContent = state.subtitle.replaceAll("{plugins}", "3 Deadbolt plugins");
+      for (const [b, value] of segButtons) b.setAttribute("aria-checked", String(state.shimmer === value));
+      useDefault.hidden = !state.image;
+      err.textContent = "";
+    }
+    paint();
+
+    save.addEventListener("click", async () => {
+      if (!state.name.trim()) { err.textContent = "Give the badge a name."; return; }
+      const done = busy(save, "Saving");
+      try {
+        const res = await api(`/roles/${key}`, { method: "PUT", body: state });
+        roles = res.roles;
+        toast(`Saved the ${def.label} badge. Deadbolt picks it up within five minutes.`);
+        renderRoles();
+      } catch (e) {
+        done();
+        if (!(e instanceof SessionEnded)) err.textContent = e.message;
+      }
+    });
+    confirmButton(reset, "Click again to reset", async () => {
+      const done = busy(reset, "Resetting");
+      try {
+        const res = await api(`/roles/${key}`, { method: "DELETE" });
+        roles = res.roles;
+        toast(`The ${def.label} badge is back to the original.`);
+        renderRoles();
+      } catch (e) {
+        done();
+        if (!(e instanceof SessionEnded)) toast(e.message, "bad");
+      }
+    });
+    return card;
+  };
+
+  const renderRoles = () => {
+    const host = $("roles");
+    host.textContent = "";
+    Object.keys(ROLE_DEFAULTS).forEach((key, i) => host.append(roleCard(key, i)));
+  };
+
+  const loadRoles = async () => {
+    loading.add("roles");
+    skeletons($("roles"));
+    try {
+      roles = (await api("/roles")).roles;
+      renderRoles();
+    } catch (e) {
+      $("roles").textContent = "";
+      if (!(e instanceof SessionEnded)) toast(e.message, "bad");
+    } finally {
+      loading.delete("roles");
+    }
+  };
+  $("reload-roles").addEventListener("click", loadRoles);
 
   $("logout").addEventListener("click", async () => {
     await fetch(API + "/auth/logout", { method: "POST", credentials: "include" }).catch(() => {});
