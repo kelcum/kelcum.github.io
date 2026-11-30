@@ -227,13 +227,8 @@ a.badge-card:hover { border-color: var(--line-2); transform: translateY(-2px); }
   background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / 85%) 50%, transparent 58%);
   transform: translateX(-160%); animation: b-sheen 1.9s linear infinite;
 }
-.badge.violet { box-shadow: 0 0 0 1px rgba(124, 111, 240, .28), 0 10px 34px rgba(124, 111, 240, .28); animation-name: b-pulse-v; }
-.badge.violet::before { background: conic-gradient(from 0deg, rgb(124 111 240 / 0%) 0deg, rgb(201 192 255 / 65%) 35deg, rgb(124 111 240 / 15%) 85deg, rgb(124 111 240 / 0%) 140deg, rgb(201 192 255 / 55%) 205deg, rgb(124 111 240 / 15%) 260deg, rgb(124 111 240 / 0%) 320deg); }
-.badge.violet::after { background: linear-gradient(115deg, transparent 42%, rgb(201 192 255 / 85%) 50%, transparent 58%); }
-.badge.violet svg { animation: spin 6s linear infinite; }
 @keyframes b-sheen { 0% { transform: translateX(-160%); } 100% { transform: translateX(160%); } }
 @keyframes b-pulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 10px 30px rgba(0,0,0,.55); } 50% { box-shadow: 0 0 0 1px rgba(255,255,255,.26), 0 0 22px rgba(200,220,255,.4), 0 10px 30px rgba(0,0,0,.55); } }
-@keyframes b-pulse-v { 0%, 100% { box-shadow: 0 0 0 1px rgba(124,111,240,.28), 0 10px 34px rgba(124,111,240,.22); } 50% { box-shadow: 0 0 0 1px rgba(124,111,240,.5), 0 0 26px rgba(124,111,240,.55), 0 10px 34px rgba(124,111,240,.3); } }
 .pl-bar { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-bottom: 1.1rem; }
 .pl-search {
   flex: 1 1 260px; min-width: 0; padding: .7rem 1rem; border-radius: 12px; border: 1px solid var(--line-2);
@@ -564,21 +559,21 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
           <div class="badge" role="img" aria-label="Deadbolt Creator badge"><img src="assets/badge-creator.png" alt="" width="92" height="92"></div>
           <div>
             <h3>Deadbolt Creator</h3>
-            <p>A liquid-chrome crest with a highlight that never stops sweeping around it.</p>
+            <p>Black Bolt&rsquo;s antenna in liquid chrome, with a highlight that never stops sweeping around it.</p>
           </div>
         </div>
         <div class="badge-card reveal" style="--d:.08s">
-          <div class="badge violet" role="img" aria-label="Deadbolt Contributor badge"><img src="assets/badge-contributor.svg" alt="" width="92" height="92"></div>
+          <div class="badge" role="img" aria-label="Deadbolt Contributor badge"><img src="assets/badge-contributor.svg" alt="" width="92" height="92"></div>
           <div>
             <h3>Deadbolt Contributor</h3>
-            <p>A chrome wrench and a violet nut for the people who build Deadbolt. Click it on a profile to see what they made.</p>
+            <p>Karnak&rsquo;s cracked crest, for the people who find the flaws and fix them. Click it on a profile to see what they made.</p>
           </div>
         </div>
         <div class="badge-card reveal" style="--d:.12s">
           <div class="badge" role="img" aria-label="Plugin Creator badge"><img src="assets/badge-plugin-creator.svg" alt="" width="92" height="92"></div>
           <div>
             <h3>Plugin Creator</h3>
-            <p>For anyone with a plugin in Deadbolt. Click it to see every plugin they made.</p>
+            <p>Maximus&rsquo;s gear, for anyone with a plugin in Deadbolt. Click it to see every plugin they made.</p>
           </div>
         </div>
         <a class="badge-card yours reveal" style="--d:.18s" href="badge/">
@@ -611,22 +606,22 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: .88
           <p>Started Deadbolt and keeps it alive through every Discord update. 62 plugins so far.</p>
         </div>
         <div class="person reveal" style="--d:.06s">
-          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div class="badge" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
           <div><h3>Zot</h3><span class="role">Contributor</span></div>
           <p>Workspaces, notes, upload tools, voice mixing and plugin health. 58 plugins so far.</p>
         </div>
         <div class="person reveal" style="--d:.12s">
-          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div class="badge" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
           <div><h3>m0pu</h3><span class="role">Contributor</span></div>
           <p>BetterMicQuality, for clearer voice with raw audio and your own echo and noise settings.</p>
         </div>
         <div class="person reveal">
-          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div class="badge" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
           <div><h3>dxcoy</h3><span class="role">Contributor</span></div>
           <p>Builds music, activity and server plugins for Deadbolt.</p>
         </div>
         <div class="person reveal">
-          <div class="badge violet" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
+          <div class="badge" aria-hidden="true"><img src="assets/badge-contributor.svg" alt="" width="64" height="64"></div>
           <div><h3>maws</h3><span class="role">Contributor</span></div>
           <p>The newest member of the crew, building Deadbolt on GitHub.</p>
         </div>
