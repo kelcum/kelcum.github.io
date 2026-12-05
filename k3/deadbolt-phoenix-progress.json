@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-05T22:07:57.339Z",
+  "percent": 29.9,
+  "plugins": {
+    "total": 573,
+    "ported": 170,
+    "verified": 3
+  },
+  "core": {
+    "total": 11,
+    "score": 4.5,
+    "done": 1,
+    "partial": 7,
+    "todo": 3
+  },
+  "milestone": {
+    "id": "m2",
+    "title": "Native UI parity",
+    "detail": "Badges in chat, Kochajacy/T1 theme, bottom server bar, Apple emoji",
+    "number": 2,
+    "count": 5
+  },
+  "eta": {
+    "date": null,
+    "days": null,
+    "pacePerDay": null,
+    "reason": "needs 7 days of history, has 4"
+  }
+}
