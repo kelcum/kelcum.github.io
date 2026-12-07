@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-05T22:07:57.339Z",
-  "percent": 29.9,
+  "updatedAt": "2026-12-07T00:45:03.937Z",
+  "percent": 35.1,
   "plugins": {
-    "total": 573,
-    "ported": 170,
+    "total": 574,
+    "ported": 201,
     "verified": 3
   },
   "core": {
@@ -24,6 +24,6 @@
     "date": null,
     "days": null,
     "pacePerDay": null,
-    "reason": "needs 7 days of history, has 4"
+    "reason": "needs 7 days of history, has 6"
   }
 }
