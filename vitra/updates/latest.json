@@ -1,15 +1,15 @@
 {
-  "version": "0.1.9",
-  "notes": "Memories can now keep a short video of each moment. Turn on Clips in Settings, Launcher: Vitra records the game window in the background while you play and keeps 10, 20 or 30 seconds around each moment, in 720p or 1080p. Clips play in the Memories page next to the picture, and the oldest are removed when they take more space than you allow. Favorites are always kept. No sound yet.",
-  "pub_date": "2026-10-26T20:29:36Z",
+  "version": "0.1.10",
+  "notes": "Fixes. Vitra capes now load in game even when the cosmetics sign-in isn't working; before, one empty badge stopped every cape from showing. Vitra no longer starts with blank settings when it can't read them for a moment: it waits, reloads them on its own, and never saves over files it couldn't read (settings, accounts, servers, skins and mod lists). If something on your PC blocks Xbox sign-in, Vitra now tells you what is blocking it, and Home keeps showing your last skin instead of a default one.",
+  "pub_date": "2026-12-14T20:54:45Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFprSHg2MjRGeFppWHdmWmNneURDdWdHRmJxSnp1cU1CZlJDZVdnblRRRGJPVUFxY0Rjd0hWeTl1TGxLdUZaMTN5STJyNnJ6bUttS3R5RDhoL3o5ZVFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMDQ2NTYzCWZpbGU6Vml0cmFfMC4xLjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS45CmZ2bmxwRUZjWUhPbHVBM3RlVGJ5aXRERXg2TGFuQnBLRzlSNWlnc2UxOEdUaEgyZ1lvSHNuRkNDZ2NDZ2MwS21yR0ROZWd3QTdYMFN2cVVqMXcyWUN3PT0K",
-      "url": "https://xan.gripe/vitra/download/Vitra_0.1.9_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TGV5NXEzQ25JM3lxaWZDUzU5V2traFhRRVhtcDZkUXErbWxIZ1VzVXlJQVNReVNkRDdQU0pQekM0WnJQTVlOelFnQ3hrQkZ0V3c1S0VIVHJhYkE3N1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgxNTE5CWZpbGU6Vml0cmFfMC4xLjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMTAKV2licUFBUDAybms2SUVkUEMyMWRuYUh2RWZaRU1FaHNCZDlIQk1tdjZRdG9XbTE0OE9BRU52NDdibERaSmVZVDg3bHo2WG9Dd1E1V0R4WCtZMkt1QlE9PQo=",
+      "url": "https://xan.gripe/vitra/download/Vitra_0.1.10_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFprSHg2MjRGeFppWHdmWmNneURDdWdHRmJxSnp1cU1CZlJDZVdnblRRRGJPVUFxY0Rjd0hWeTl1TGxLdUZaMTN5STJyNnJ6bUttS3R5RDhoL3o5ZVFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMDQ2NTYzCWZpbGU6Vml0cmFfMC4xLjlfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS45CmZ2bmxwRUZjWUhPbHVBM3RlVGJ5aXRERXg2TGFuQnBLRzlSNWlnc2UxOEdUaEgyZ1lvSHNuRkNDZ2NDZ2MwS21yR0ROZWd3QTdYMFN2cVVqMXcyWUN3PT0K",
-      "url": "https://xan.gripe/vitra/download/Vitra_0.1.9_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TGV5NXEzQ25JM3lxaWZDUzU5V2traFhRRVhtcDZkUXErbWxIZ1VzVXlJQVNReVNkRDdQU0pQekM0WnJQTVlOelFnQ3hrQkZ0V3c1S0VIVHJhYkE3N1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgxNTE5CWZpbGU6Vml0cmFfMC4xLjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMTAKV2licUFBUDAybms2SUVkUEMyMWRuYUh2RWZaRU1FaHNCZDlIQk1tdjZRdG9XbTE0OE9BRU52NDdibERaSmVZVDg3bHo2WG9Dd1E1V0R4WCtZMkt1QlE9PQo=",
+      "url": "https://xan.gripe/vitra/download/Vitra_0.1.10_x64-setup.exe"
     }
   }
 }
