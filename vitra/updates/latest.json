@@ -1,15 +1,15 @@
 {
-  "version": "0.1.10",
-  "notes": "Fixes. Vitra capes now load in game even when the cosmetics sign-in isn't working; before, one empty badge stopped every cape from showing. Vitra no longer starts with blank settings when it can't read them for a moment: it waits, reloads them on its own, and never saves over files it couldn't read (settings, accounts, servers, skins and mod lists). If something on your PC blocks Xbox sign-in, Vitra now tells you what is blocking it, and Home keeps showing your last skin instead of a default one.",
-  "pub_date": "2026-12-14T20:54:45Z",
+  "version": "0.1.11",
+  "notes": "Vitra is now KØRA. Same launcher, new name and a Saturn for a logo; your instances, accounts and settings stay. New on the Skins page: animated hats, wings and auras, previewed in 3D and seen by everyone playing on KØRA in Fabric 26.3. Discord now shows a KØRA status with a small badge for where you are.",
+  "pub_date": "2026-12-17T00:08:50Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TGV5NXEzQ25JM3lxaWZDUzU5V2traFhRRVhtcDZkUXErbWxIZ1VzVXlJQVNReVNkRDdQU0pQekM0WnJQTVlOelFnQ3hrQkZ0V3c1S0VIVHJhYkE3N1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgxNTE5CWZpbGU6Vml0cmFfMC4xLjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMTAKV2licUFBUDAybms2SUVkUEMyMWRuYUh2RWZaRU1FaHNCZDlIQk1tdjZRdG9XbTE0OE9BRU52NDdibERaSmVZVDg3bHo2WG9Dd1E1V0R4WCtZMkt1QlE9PQo=",
-      "url": "https://xan.gripe/vitra/download/Vitra_0.1.10_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TGV5NXEzQ25JM3lxaWZDUzU5V2traFhRRVhtcDZkUXErbWxIZ1VzVXlJQVNReVNkRDdQU0pQekM0WnJQTVlOelFnQ3hrQkZ0V3c1S0VIVHJhYkE3N1FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgxNTE5CWZpbGU6Vml0cmFfMC4xLjEwX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMTAKV2licUFBUDAybms2SUVkUEMyMWRuYUh2RWZaRU1FaHNCZDlIQk1tdjZRdG9XbTE0OE9BRU52NDdibERaSmVZVDg3bHo2WG9Dd1E1V0R4WCtZMkt1QlE9PQo=",
-      "url": "https://xan.gripe/vitra/download/Vitra_0.1.10_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
     }
   }
 }

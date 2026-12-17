@@ -1,0 +1,15 @@
+{
+  "version": "0.1.11",
+  "notes": "Vitra is now KØRA. Same launcher, new name and a Saturn for a logo; your instances, accounts and settings stay. New on the Skins page: animated hats, wings and auras, previewed in 3D and seen by everyone playing on KØRA in Fabric 26.3. Discord now shows a KØRA status with a small badge for where you are.",
+  "pub_date": "2026-12-17T00:08:50Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
+    },
+    "windows-x86_64-nsis": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
+    }
+  }
+}
