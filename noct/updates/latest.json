@@ -1,0 +1,19 @@
+{
+  "version": "0.4.0",
+  "notes": "### Changed\n\n- Vesper is now NOCT. Your settings, profiles, backups and customizations stay in place.\n- The new lens mark, green palette and startup sequence carry through to the installer and tray.\n- The tray icon lights up while Roblox runs and shows a dot when an update is available.\n\n### Added\n\n- An iris closes when the launcher hides or minimizes after a successful launch. Reduced motion skips it.\n- Try Night vision in Shaders on Windows, or choose one of three reticle cursors in Customize.\n\n### Fixed\n\n- Menus in Recent and Profiles now open above the next row.",
+  "pub_date": "2026-12-19T17:32:38.233Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTelcrY2FmVkt3b2ZFWGdlakx3Qm1XR0VVYUxLaFdFNVNvSStBOTZyeTZTdTVjWGZ1WG1CUW53NzZlc2hSZm1KUExEQzB4cnRJaE8raWRxRDVpcXJBTUh0MjNxcW56THc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzAxMTYzCWZpbGU6Tk9DVF8wLjQuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC40LjAKVHpTTU91NG9ITHprSG05UkhZYXBFS1hUQjduVE4za3NMUkNpQUUyc2VNYTgvRDQrL25vNFpnaGtzSnhMVG9NMjBmNzZYRmpSMi9TRFNOb0ZYUTlHRGc9PQo=",
+      "url": "https://xan.gripe/noct/download/NOCT_0.4.0_x64-setup.exe"
+    },
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTelcrY2FmVkt3b2I3N3R6THpJaDZLUEVDeTltWVdJc0JRLzJlQjlkdUFVOG9LS3dxWkowSTdBeU9jaE1oR0VpQnJmTG5iWUZnRDl0QTZlSWV0MGZvR1AwbTcyOE5CUUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzAxNDc4CWZpbGU6Tk9DVC5hcHAudGFyLmd6CXZlcnNpb246MC40LjAKSmpoMG03ek95b3A0V0oyMXI0NmU1ZVh4U0xjQXNVVS94V1VoRG14aFJXdnBLNTl5ZjkxM2Q4YlAvaURsWFRWZjdJK0swRGhNZlp5dEZwdk12Sm54Qmc9PQo=",
+      "url": "https://xan.gripe/noct/download/NOCT_0.4.0_universal.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTelcrY2FmVkt3b2I3N3R6THpJaDZLUEVDeTltWVdJc0JRLzJlQjlkdUFVOG9LS3dxWkowSTdBeU9jaE1oR0VpQnJmTG5iWUZnRDl0QTZlSWV0MGZvR1AwbTcyOE5CUUFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzAxNDc4CWZpbGU6Tk9DVC5hcHAudGFyLmd6CXZlcnNpb246MC40LjAKSmpoMG03ek95b3A0V0oyMXI0NmU1ZVh4U0xjQXNVVS94V1VoRG14aFJXdnBLNTl5ZjkxM2Q4YlAvaURsWFRWZjdJK0swRGhNZlp5dEZwdk12Sm54Qmc9PQo=",
+      "url": "https://xan.gripe/noct/download/NOCT_0.4.0_universal.app.tar.gz"
+    }
+  }
+}
