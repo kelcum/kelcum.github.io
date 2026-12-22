@@ -1,15 +1,15 @@
 {
-  "version": "0.1.11",
-  "notes": "Vitra is now KØRA. Same launcher, new name and a Saturn for a logo; your instances, accounts and settings stay. New on the Skins page: animated hats, wings and auras, previewed in 3D and seen by everyone playing on KØRA in Fabric 26.3. Discord now shows a KØRA status with a small badge for where you are.",
-  "pub_date": "2026-12-17T00:08:50Z",
+  "version": "0.1.12",
+  "notes": "Friends are here: add people by name, see who's on and what they're playing, and join their server with one click. When a mod crashes your game, KØRA points to it and can turn it off and relaunch. Hats, wings, auras and capes now show on 19 Minecraft versions with Fabric, from 1.20 to 26.4.1, and six new looks unlock as you play, starting with a diamond tiara for your first diamonds. Also fixes chat messages that could fake a memory.",
+  "pub_date": "2026-12-22T21:14:34Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
-      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFFqdXg4Z242U09vZ3RMZXFlL0xpN0tMTjFEa21TMUZDRzBLc0xTcXFITHBZT3Qram9jQkdaUVdEbzh0elVXSy9ydjRabHVqMnVBNU4zYjQ4YWFNaGcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTc0MDU4CWZpbGU6S09SQV8wLjEuMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMgpJMVltZVBDZ0hVM2xweU90bzVXRFJmQk9XNE9oU0ZzdWNlWVdZNkQrTThCVjlNMzBvVm5GMnRPZ0RHaS8xRWF6aDd3Yzh0akE1SHdSQkpmVUljMk5CUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.12_x64-setup.exe"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFZVTzNERWtBdVB2Vldaalp6TllTekVmUHBKS0JPd1NwWVdIcHNoeFJHcjkvM3hMNU14UnExQnI2NERxZzhrcExKNmxRcEJuU1Z4bHVFVjF4QVlZbEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDY1OTc5CWZpbGU6S09SQV8wLjEuMTFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMQp1alF5YXBTdFZKSUl4ZG80N2FkUWx4T1FxMVUyR2RISExqVnkzR3hDaUNqQTg0RWxPa2V3MDNTSHNpakFTOUZ4K2RsYWJDRkdZQ01aektBSnFZSGdDUT09Cg==",
-      "url": "https://xan.gripe/kora/download/KORA_0.1.11_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRMWFxU0JCQlF5TFFqdXg4Z242U09vZ3RMZXFlL0xpN0tMTjFEa21TMUZDRzBLc0xTcXFITHBZT3Qram9jQkdaUVdEbzh0elVXSy9ydjRabHVqMnVBNU4zYjQ4YWFNaGcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTc0MDU4CWZpbGU6S09SQV8wLjEuMTJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xMgpJMVltZVBDZ0hVM2xweU90bzVXRFJmQk9XNE9oU0ZzdWNlWVdZNkQrTThCVjlNMzBvVm5GMnRPZ0RHaS8xRWF6aDd3Yzh0akE1SHdSQkpmVUljMk5CUT09Cg==",
+      "url": "https://xan.gripe/kora/download/KORA_0.1.12_x64-setup.exe"
     }
   }
 }
