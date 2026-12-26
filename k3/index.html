@@ -316,14 +316,7 @@ nav{gap:18px}
 .get{grid-column:2;grid-row:1/4;display:inline-flex;align-items:center;gap:.7em;white-space:nowrap;min-height:46px;padding:0 1.35em;border-radius:99px;font-weight:580;font-size:15px;color:#0b1220;background:color-mix(in srgb,var(--tint) 72%,#fff);transition:transform .3s var(--ease),background .3s}
 .get:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--tint) 42%,#fff)}
 .get:active{transform:scale(.97)}
-.tool{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,1.7vw,28px);align-items:center;padding:clamp(20px,2vw,34px);border-radius:20px;background:color-mix(in srgb,var(--tint) 9%,#0d1220);box-shadow:inset 0 0 0 1px #ffffff14;transition:background .3s}
-.tool:hover{background:color-mix(in srgb,var(--tint) 16%,#0d1220)}
-.tool img{width:clamp(44px,4vw,68px);aspect-ratio:1;object-fit:contain;transition:transform .5s var(--ease)}
-.tool:hover img{transform:rotate(-8deg) scale(1.06)}
-.tool h3{font-size:clamp(20px,1.6vw,28px);font-weight:620;letter-spacing:-.04em;margin:0}
-.tool p{color:#aeb9cf;font-size:clamp(14px,1.05vw,17px);line-height:1.45;margin-top:3px}
-.tool>svg{color:color-mix(in srgb,var(--tint) 70%,#fff);width:22px;height:22px}
-@media(max-width:980px){.exhibit:not(.wide) .caption{grid-template-columns:1fr}.exhibit:not(.wide) .get{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}.tool>svg{display:none}.tool{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:980px){.exhibit:not(.wide) .caption{grid-template-columns:1fr}.exhibit:not(.wide) .get{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px}}
 @media(max-width:740px),(max-aspect-ratio:4/5){
 .shore .identity{top:calc(var(--nav) + 10px)}
 .shore .identity h1{font-size:clamp(21px,5.9vw,34px)}
@@ -662,8 +655,8 @@ const shelf=[
   {name:'Deadbolt',text:'A Discord mod that puts itself back after every Discord update. 300+ plugins, and badges you design yourself.',path:'deadbolt/#install',id:'deadbolt',runs:'Windows, macOS and Linux',tint:'#c5d7f0',clip:'deadbolt',wide:true},
   {name:'KØRA',text:'A Minecraft launcher with hats, wings and capes for your skin, and every mod loader built in.',path:'kora/#download',id:'kora',runs:'Windows 10 and 11',tint:'#ffcca0',clip:'kora'},
   {name:'NOCT',text:'A Roblox launcher that finds a low-ping server and keeps your recent games up front.',path:'noct/#download',id:'noct',runs:'Windows and macOS',tint:'#91e8c1',clip:'noct'},
-  {name:'Transmute',text:'Convert almost any file without uploading it.',path:'transmute/',tint:'#90aaff',icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI0U5RUNGMSIgZD0iTTUgMjVoMjZ2MjZINXoiLz48Y2lyY2xlIGZpbGw9IiMzODY0RkYiIGN4PSI0NCIgY3k9IjIwIiByPSIxNSIvPjwvc3ZnPgo='},
-  {name:'Peel',text:'Cut out a photo or GIF background, on your device.',path:'bg-remover/',tint:'#ff986f',icon:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iI0ZGNEExQyIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNjAuNSAzMC41QTI4IDI4IDAgMSAwIDMwLjUgNjAuNVogTTE5IDE0SDMyQTEwIDEwIDAgMCAxIDMyIDM0SDI2LjVWNDhIMTlaIE0yNi41IDIwVjI4SDMxLjVBNCA0IDAgMCAwIDMxLjUgMjBaIi8+PHBhdGggZmlsbD0iI0ZGQTg4QyIgZD0iTTYwLjUgMzAuNUEyOCAyOCAwIDAgMCAzMC41IDYwLjVaIi8+PC9zdmc+Cg=='}
+  {name:'Transmute',text:'Turn almost any file into another kind. It also merges, splits and signs PDFs.',path:'transmute/',id:'transmute',runs:'Runs in your browser, nothing is uploaded',tint:'#b7a0ff',clip:'transmute',verb:'Open '},
+  {name:'Peel',text:'Peels the background off photos and GIFs, with brushes to fix anything it misses.',path:'bg-remover/',id:'peel',runs:'Runs in your browser, nothing is uploaded',tint:'#ff9a78',clip:'peel',verb:'Open '}
 ]
 const make=(tag,name,text)=>{
   const el=document.createElement(tag)
@@ -693,21 +686,6 @@ const watching=new IntersectionObserver(entries=>{
 document.addEventListener('visibilitychange',()=>reels.forEach((_,video)=>runReel(video)))
 for(const p of shelf){
   const href='https://xan.gripe/'+p.path
-  if(p.icon){
-    const card=make('a','tool reveal')
-    card.href=href
-    card.target='_blank'
-    card.rel='noopener'
-    card.style.setProperty('--tint',p.tint)
-    const icon=new Image()
-    icon.alt=''
-    icon.src=p.icon
-    const copy=make('div')
-    copy.append(make('h3','',p.name),make('p','',p.text))
-    card.append(icon,copy,symbol('out'))
-    $('#shelf').append(card)
-    continue
-  }
   const item=make('article','exhibit reveal'+(p.wide?' wide':''))
   item.style.setProperty('--tint',p.tint)
   item.id=p.id
@@ -736,7 +714,7 @@ for(const p of shelf){
   label()
   frame.append(video,hold)
   const caption=make('div','caption')
-  const get=make('a','get','Get '+p.name)
+  const get=make('a','get',(p.verb||'Get ')+p.name)
   get.href=href
   get.target='_blank'
   get.rel='noopener'
